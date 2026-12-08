@@ -3611,7 +3611,7 @@ body {
   }
 }
 
-@media (max-height: 700px) {
+@media (max-height: 700px), (max-width: 480px) {
   .envelope-card {
     padding: clamp(12px, 3vh, 22px) 16px;
   }

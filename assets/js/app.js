@@ -260,8 +260,8 @@ function initEnvelopeOpener() {
       window.triggerHeartBurst(window.innerWidth / 2, window.innerHeight * 0.45, 40);
     }
 
-    if (window.WeddingAudio && typeof window.WeddingAudio.play === 'function') {
-      window.WeddingAudio.play();
+    if (typeof WeddingAudio !== 'undefined') {
+      WeddingAudio.play();
     }
 
     envelopeOverlay.classList.add('opened');

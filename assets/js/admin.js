@@ -137,8 +137,8 @@ const WeddingAdmin = (function () {
     albumPhotos: DEFAULT_ALBUM_PHOTOS.slice(),
     guestMap: {},
     groom: {
-      name: 'Groom',
-      fullName: 'Groom’s Full Name',
+      name: 'MD Zihadul Islam',
+      fullName: 'MD Zihadul Islam',
       father: 'Groom’s Father',
       mother: 'Groom’s Mother',
       phone: '0988 123 456',
@@ -148,8 +148,8 @@ const WeddingAdmin = (function () {
       bankAccountName: 'TEN CHU RE'
     },
     bride: {
-      name: 'Bride',
-      fullName: 'Bride’s Full Name',
+      name: 'Sadia Afrin Omee',
+      fullName: 'Sadia Afrin Omee',
       father: 'Bride’s Father',
       mother: 'Bride’s Mother',
       phone: '0977 654 321',
@@ -167,6 +167,18 @@ const WeddingAdmin = (function () {
     }
   };
 
+  function mergePersonConfig(key, saved, placeholder) {
+    const defaults = DEFAULT_CONFIG[key];
+    if (!saved) return defaults;
+    return {
+      ...defaults,
+      ...saved,
+      name: !saved.name || saved.name === placeholder ? defaults.name : saved.name,
+      fullName: !saved.fullName || saved.fullName === `${placeholder}’s Full Name`
+        ? defaults.fullName : saved.fullName
+    };
+  }
+
   function getConfig() {
     try {
       const data = localStorage.getItem(CONFIG_KEY);
@@ -182,6 +194,8 @@ const WeddingAdmin = (function () {
         ceremonyGroom: useDefaultVenue
           ? { ...DEFAULT_CONFIG.ceremonyGroom, title: reception?.title || DEFAULT_CONFIG.ceremonyGroom.title }
           : reception,
+        groom: mergePersonConfig('groom', parsed.groom, 'Groom'),
+        bride: mergePersonConfig('bride', parsed.bride, 'Bride'),
         images: Object.assign({}, DEFAULT_CONFIG.images, parsed.images || {}),
         albumPhotos: (Array.isArray(parsed.albumPhotos) && parsed.albumPhotos.length > 0) ? parsed.albumPhotos : DEFAULT_ALBUM_PHOTOS.slice(),
         guestMap: Object.assign({}, DEFAULT_CONFIG.guestMap, parsed.guestMap || {})
