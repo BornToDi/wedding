@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Admin - Invitation Links &amp; Settings</title>
+  <meta name="description" content="Manage guest links, choose from 10 wedding themes, customize photos, and track RSVPs.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/images/wedding-rings.jpg" type="image/jpeg">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+    .admin-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-gold);
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    .admin-tab-btn {
+      padding: 11px 20px;
+      border-radius: 30px;
+      border: 1px solid var(--border-gold);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .admin-tab-btn.active {
+      background: var(--ruby-gradient);
+      color: #fff;
+      border-color: var(--ruby-primary);
+      box-shadow: 0 4px 15px rgba(133, 20, 43, 0.25);
+    }
+    .admin-section {
+      display: none;
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid var(--border-gold);
+      padding: 35px 25px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 35px;
+    }
+    .admin-section.active {
+      display: block;
+    }
+    .stat-card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .stat-card {
+      background: var(--ivory-base);
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--ruby-primary);
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .admin-table-wrapper {
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .admin-table th, .admin-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #f0e6e6;
+    }
+    .admin-table th {
+      background: var(--rose-soft);
+      color: var(--ruby-primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .stat-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts Background -->
+  <canvas id="hearts-canvas"></canvas>
+
+  <div class="admin-container" style="position:relative; z-index:2;">
+    <!-- Top Bar Navigation -->
+    <header class="admin-nav">
+      <div>
+        <h1 style="font-family:var(--font-serif); font-size:1.8rem; color:var(--ruby-primary);">
+          <i class="fa-solid fa-crown" style="color:var(--gold-primary); margin-right:8px;"></i>
+          Wedding Invitation Dashboard
+        </h1>
+        <p style="font-size:0.88rem; color:var(--text-muted);">
+          Generate guest links, choose a theme, customize photos, and track RSVPs
+        </p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="https://github.com/Dungautomation-dev/thiepcuoionline" target="_blank" rel="noopener noreferrer" class="tool-btn btn-github" title="View GitHub Repository" aria-label="GitHub Repository">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="index.html" class="tool-btn" style="width:auto; border-radius:25px; padding:0 18px; text-decoration:none; font-size:0.85rem; font-weight:700;" title="View wedding invitation">
+          <i class="fa-solid fa-eye" style="margin-right:6px;"></i> View Wedding Invitation
+        </a>
+      </div>
+    </header>
+
+    <!-- Admin Tab Controls -->
+    <nav class="admin-tabs" aria-label="Admin Navigation Tabs">
+      <button class="admin-tab-btn active" onclick="switchAdminTab('tab-batch')">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>1. Batch Guest Links</span>
+      </button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('tab-theme')">
+        <i class="fa-solid fa-palette"></i>
+        <span>2. Invitation Themes</span>
+      </button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('tab-images')">
+        <i class="fa-solid fa-images"></i>
+        <span>3. Wedding Photos</span>
+      </button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('tab-rsvp')">
+        <i class="fa-solid fa-users-viewfinder"></i>
+        <span>4. RSVP Dashboard</span>
+      </button>
+      <button class="admin-tab-btn" onclick="switchAdminTab('tab-config')">
+        <i class="fa-solid fa-sliders"></i>
+        <span>5. Wedding Details</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         TAB 1: TẠO LINK THIỆP HÀNG LOẠT (BATCH GUEST LINK GENERATOR)
+         ======================================================================== -->
+    <section id="tab-batch" class="admin-section active">
+      <div style="margin-bottom:20px;">
+        <h2 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--ruby-primary);">
+          <i class="fa-solid fa-list-check" style="color:var(--gold-primary); margin-right:8px;"></i>
+          Guest List &amp; Invitation Links
+        </h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+          Enter one guest name per line. Short links such as <code>?to=alexsmith</code> can still display each guest’s full name.
+        </p>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:18px;">
+        <div class="form-group">
+          <label for="admin-slug-mode"><i class="fa-solid fa-link"></i> Guest link format:</label>
+          <select id="admin-slug-mode" class="form-control">
+            <option value="compact" selected>⚡ Compact (?to=alexsmith)</option>
+            <option value="hyphen">🔗 Hyphenated (?to=alex-smith)</option>
+            <option value="standard">🔤 Full name (?to=Alex%20Smith)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="admin-prefix"><i class="fa-solid fa-tag"></i> Default greeting:</label>
+          <select id="admin-prefix" class="form-control">
+            <option value="You are invited: " selected>You are invited: (Formal)</option>
+            <option value="Dear ">Dear (Friends and colleagues)</option>
+            <option value="We warmly invite ">We warmly invite (Family and honored guests)</option>
+            <option value="Hello ">Hello (Classmates)</option>
+            <option value="">Name only</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="admin-default-side"><i class="fa-solid fa-people-arrows"></i> Which side are the guests invited by?</label>
+          <select id="admin-default-side" class="form-control">
+            <option value="groom" selected>Groom’s Side (Default)</option>
+            <option value="bride">Bride’s Side</option>
+            <option value="all">Both Sides</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:20px;">
+        <label for="admin-guest-input"><i class="fa-solid fa-align-left"></i> Guest list (one guest per line):</label>
+        <textarea id="admin-guest-input" class="form-control" rows="7" placeholder="For example:
+Nam &amp; Lan
+Hoàng Dũng (high school)
+Hùng &amp; Family
+Thảo (Accounting)
+Em Trang Marketing
+Uncle Ba and Family"></textarea>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:25px;">
+        <button type="button" class="btn-submit-rsvp" id="btn-generate-batch" style="width:auto; padding:12px 30px;">
+          <i class="fa-solid fa-bolt"></i> Generate Guest Links
+        </button>
+        <button type="button" class="tool-btn" id="btn-export-links-csv" style="width:auto; border-radius:30px; padding:0 22px; font-weight:700;" title="Download CSV">
+          <i class="fa-solid fa-file-csv" style="margin-right:6px;"></i> Export CSV
+        </button>
+      </div>
+
+      <div id="admin-batch-output">
+        <div style="font-weight:700; color:var(--ruby-primary); margin-bottom:12px;" id="admin-batch-count">
+          No links generated
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width:25%;">Guest</th>
+                <th style="width:14%;">Side</th>
+                <th style="width:41%;">Invitation Link</th>
+                <th style="width:20%;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-links-tbody">
+              <tr>
+                <td colspan="4" style="text-align:center; padding:20px; color:var(--text-muted);">
+                  Enter your guest list above, then select Generate Guest Links.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: CHỌN MẪU THIỆP CƯỚI (10 WEDDING TEMPLATES)
+         ======================================================================== -->
+    <section id="tab-theme" class="admin-section">
+      <div style="margin-bottom:20px;">
+        <h2 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--ruby-primary);">
+          <i class="fa-solid fa-palette" style="color:var(--gold-primary); margin-right:8px;"></i>
+          Ten Wedding Invitation Themes
+        </h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+          Choose a theme for your wedding. Select any theme to apply it, or open its preview.
+        </p>
+      </div>
+
+      <!-- 10 Theme Preview Cards Grid -->
+      <div class="theme-selector-grid" id="admin-theme-selector">
+        <!-- Rendered dynamically by admin.js -->
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: TÙY CHỈNH HÌNH ẢNH CƯỚI & ALBUM 20 ẢNH TỰ ĐỘNG
+         ======================================================================== -->
+    <section id="tab-images" class="admin-section">
+      <div style="margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--ruby-primary);">
+            <i class="fa-solid fa-images" style="color:var(--gold-primary); margin-right:8px;"></i>
+            Wedding Photos &amp; 20-Page Album
+          </h2>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+            Manage the couple’s portraits and the 20 photos in the automatic slideshow.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <a href="index.html#gallery-section" target="_blank" class="tool-btn" style="width:auto; border-radius:20px; padding:0 16px; font-size:0.8rem; font-weight:700; text-decoration:none;">
+            <i class="fa-solid fa-book-open-reader" style="margin-right:6px; color:var(--gold-primary);"></i> Preview Photo Book
+          </a>
+          <button type="button" class="tool-btn" style="width:auto; border-radius:20px; padding:0 16px; font-size:0.8rem; font-weight:700;" onclick="WeddingAdmin.restoreDefault20Photos()">
+            <i class="fa-solid fa-rotate-left" style="margin-right:6px;"></i> Restore 20 Default Photos
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-section 1: 5 Key Wedding Profile Photos -->
+      <div style="margin-bottom:30px;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--ruby-primary); margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+          <i class="fa-solid fa-star" style="color:var(--gold-primary);"></i>
+          1. Main Photos &amp; Couple Portraits
+        </h3>
+        <div class="image-manager-grid" id="admin-images-grid">
+          <!-- Rendered dynamically by admin.js -->
+        </div>
+      </div>
+
+      <!-- Sub-section 2: 20-Page Photo Lookbook Manager -->
+      <div>
+        <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--ruby-primary); display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-book-open-reader" style="color:var(--gold-primary);"></i>
+            2. Wedding Photo Book (20 Pages)
+          </h3>
+          <span style="font-size:0.82rem; color:var(--text-muted);">
+            Swipe left or right to turn pages. Pages advance automatically every 3.8 seconds.
+          </span>
+        </div>
+        <div class="album-20-manager-grid" id="admin-album-20-grid">
+          <!-- Rendered dynamically by admin.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 4: THỐNG KÊ PHẢN HỒI (RSVP ATTENDANCE DASHBOARD)
+         ======================================================================== -->
+    <section id="tab-rsvp" class="admin-section">
+      <div style="margin-bottom:25px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--ruby-primary);">
+            <i class="fa-solid fa-clipboard-user" style="color:var(--gold-primary); margin-right:8px;"></i>
+            RSVP Dashboard
+          </h2>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+            Track guest responses and headcounts for your wedding reception.
+          </p>
+        </div>
+        <button type="button" class="tool-btn" id="btn-export-rsvp-csv" style="width:auto; border-radius:30px; padding:0 20px; font-weight:700;">
+          <i class="fa-solid fa-file-excel" style="margin-right:6px;"></i> Export Responses as CSV
+        </button>
+      </div>
+
+      <!-- Stats Summary Counters -->
+      <div class="stat-card-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total-rsvp">0</div>
+          <div class="stat-label">Total Responses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-attend-rsvp" style="color:#2e7d32;">0</div>
+          <div class="stat-label">Attending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-decline-rsvp" style="color:#c62828;">0</div>
+          <div class="stat-label">Declined</div>
+        </div>
+        <div class="stat-card" style="border-color:var(--gold-primary); background:var(--rose-soft);">
+          <div class="stat-num" id="stat-headcount-rsvp" style="color:var(--gold-dark);">0</div>
+          <div class="stat-label">Total Guests Attending</div>
+        </div>
+      </div>
+
+      <!-- RSVP Detailed Table -->
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width:6%;">STT</th>
+              <th style="width:22%;">Full Name</th>
+              <th style="width:14%;">Side</th>
+              <th style="width:20%;">RSVP Status</th>
+              <th style="width:30%;">Guest Wishes</th>
+              <th style="width:8%;">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="admin-rsvp-tbody">
+            <!-- Populated dynamically by admin.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 5: TÙY CHỈNH THÔNG TIN HÔN LỄ (WEDDING CONFIG EDITOR)
+         ======================================================================== -->
+    <section id="tab-config" class="admin-section">
+      <div style="margin-bottom:25px;">
+        <h2 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--ruby-primary);">
+          <i class="fa-solid fa-gear" style="color:var(--gold-primary); margin-right:8px;"></i>
+          Wedding Details &amp; Gift Accounts
+        </h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+          Edit the couple’s details, ceremony dates, map links, and bank accounts for wedding gifts.
+        </p>
+      </div>
+
+      <form id="admin-config-form">
+        <h3 style="font-size:1.15rem; color:var(--ruby-primary); margin:20px 0 10px 0; border-bottom:1px solid #f0e6e6; padding-bottom:6px;">
+          🤵 1. Groom &amp; Family
+        </h3>
+        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;">
+          <div class="form-group">
+            <label for="cfg-groom-name">First name or nickname:</label>
+            <input type="text" id="cfg-groom-name" class="form-control" placeholder="Groom’s Name" required>
+          </div>
+          <div class="form-group">
+            <label for="cfg-groom-fullname">Full name:</label>
+            <input type="text" id="cfg-groom-fullname" class="form-control" placeholder="Groom’s Full Name" required>
+          </div>
+          <div class="form-group">
+            <label for="cfg-groom-father">Father’s full name:</label>
+            <input type="text" id="cfg-groom-father" class="form-control" placeholder="Groom’s Father">
+          </div>
+          <div class="form-group">
+            <label for="cfg-groom-mother">Mother’s full name:</label>
+            <input type="text" id="cfg-groom-mother" class="form-control" placeholder="Groom’s Mother">
+          </div>
+          <div class="form-group">
+            <label for="cfg-groom-phone">Groom’s phone number:</label>
+            <input type="text" id="cfg-groom-phone" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="cfg-groom-bank">Bank name for wedding gifts:</label>
+            <input type="text" id="cfg-groom-bank" class="form-control" placeholder="MB Bank, Vietcombank, Techcombank...">
+          </div>
+          <div class="form-group">
+            <label for="cfg-groom-banknum">Bank account number:</label>
+            <input type="text" id="cfg-groom-banknum" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="cfg-groom-bankacc">Account holder (uppercase, without accents):</label>
+            <input type="text" id="cfg-groom-bankacc" class="form-control">
+          </div>
+        </div>
+
+        <h3 style="font-size:1.15rem; color:var(--ruby-primary); margin:30px 0 10px 0; border-bottom:1px solid #f0e6e6; padding-bottom:6px;">
+          👰 2. Bride &amp; Family
+        </h3>
+        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;">
+          <div class="form-group">
+            <label for="cfg-bride-name">First name or nickname:</label>
+            <input type="text" id="cfg-bride-name" class="form-control" placeholder="Bride’s Name" required>
+          </div>
+          <div class="form-group">
+            <label for="cfg-bride-fullname">Full name:</label>
+            <input type="text" id="cfg-bride-fullname" class="form-control" placeholder="Bride’s Full Name" required>
+          </div>
+          <div class="form-group">
+            <label for="cfg-bride-father">Father’s full name:</label>
+            <input type="text" id="cfg-bride-father" class="form-control" placeholder="Bride’s Father">
+          </div>
+          <div class="form-group">
+            <label for="cfg-bride-mother">Mother’s full name:</label>
+            <input type="text" id="cfg-bride-mother" class="form-control" placeholder="Bride’s Mother">
+          </div>
+          <div class="form-group">
+            <label for="cfg-bride-phone">Bride’s phone number:</label>
+            <input type="text" id="cfg-bride-phone" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="cfg-bride-bank">Bank name for wedding gifts:</label>
+            <input type="text" id="cfg-bride-bank" class="form-control" placeholder="Techcombank, Vietinbank...">
+          </div>
+          <div class="form-group">
+            <label for="cfg-bride-banknum">Bank account number:</label>
+            <input type="text" id="cfg-bride-banknum" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="cfg-bride-bankacc">Account holder (uppercase, without accents):</label>
+            <input type="text" id="cfg-bride-bankacc" class="form-control">
+          </div>
+        </div>
+
+        <h3 style="font-size:1.15rem; color:var(--ruby-primary); margin:30px 0 10px 0; border-bottom:1px solid #f0e6e6; padding-bottom:6px;">
+          📅 3. Wedding Reception
+        </h3>
+        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;">
+          <div class="form-group" style="grid-column: span 2;">
+            <label for="cfg-wedding-date"><i class="fa-solid fa-stopwatch"></i> Reception date and time (Bangladesh time):</label>
+            <input type="datetime-local" id="cfg-wedding-date" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-ceremony-groom-title">Reception title:</label>
+            <input type="text" id="cfg-ceremony-groom-title" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="cfg-ceremony-groom-venue">Venue name:</label>
+            <input type="text" id="cfg-ceremony-groom-venue" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="cfg-ceremony-groom-address">Street address:</label>
+            <input type="text" id="cfg-ceremony-groom-address" class="form-control">
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label for="cfg-ceremony-groom-map">Google Maps directions link:</label>
+            <input type="url" id="cfg-ceremony-groom-map" class="form-control">
+          </div>
+
+        </div>
+
+        <div style="margin-top:30px;">
+          <button type="submit" class="btn-submit-rsvp" style="width:auto; padding:14px 40px;">
+            <i class="fa-solid fa-floppy-disk"></i> Save Wedding Details
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toast-notification">
+    <i class="fa-solid fa-circle-check" style="color:var(--gold-primary);"></i>
+    <span>Notification</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/hearts.js"></script>
+  <script src="assets/js/rsvp.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script>
+    function switchAdminTab(tabId) {
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.admin-section').forEach(sec => sec.classList.remove('active'));
+
+      event.currentTarget.classList.add('active');
+      const targetSec = document.getElementById(tabId);
+      if (targetSec) targetSec.classList.add('active');
+
+      if (tabId === 'tab-rsvp') {
+        WeddingAdmin.renderRSVPTable();
+      }
+    }
+  </script>
+</body>
+</html>
