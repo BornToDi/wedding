@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initURLParams();
   initCountdown();
   initWeddingData();
-  initVenueCarousel();
   initEnvelopeOpener();
 });
 
@@ -316,39 +315,6 @@ function initCountdown() {
 /* --------------------------------------------------------------------------
    4. Sync Wedding Details
    -------------------------------------------------------------------------- */
-function initVenueCarousel() {
-  const carousel = document.getElementById('venue-carousel');
-  if (!carousel) return;
-
-  const slides = Array.from(carousel.querySelectorAll('.venue-slide'));
-  const controls = carousel.querySelector('.venue-carousel-controls');
-  const toggle = document.getElementById('venue-carousel-toggle');
-  let current = 0;
-  let timer;
-
-  function move(step) {
-    slides[current].hidden = true;
-    current = (current + step + slides.length) % slides.length;
-    slides[current].hidden = false;
-  }
-
-  function setPlaying(playing) {
-    clearInterval(timer);
-    timer = playing ? setInterval(() => move(1), 4500) : undefined;
-    toggle.textContent = playing ? 'Pause' : 'Play';
-  }
-
-  controls.querySelectorAll('[data-venue-step]').forEach(button => {
-    button.addEventListener('click', () => {
-      setPlaying(false);
-      move(Number(button.dataset.venueStep));
-    });
-  });
-  toggle.addEventListener('click', () => setPlaying(timer === undefined));
-  controls.hidden = false;
-  setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-}
-
 function initWeddingData() {
   if (typeof WeddingAdmin === 'undefined') return;
   const cfg = WeddingAdmin.getConfig();

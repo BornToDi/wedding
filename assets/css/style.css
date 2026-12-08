@@ -3573,51 +3573,6 @@ body {
   margin-bottom: 18px;
 }
 
-.venue-carousel {
-  max-width: 340px;
-  margin: 20px auto;
-  text-align: center;
-}
-
-.venue-slide {
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--border-gold);
-  border-radius: 16px;
-  background: var(--ivory-glass);
-}
-
-.venue-slide img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-}
-
-.venue-slide figcaption {
-  padding: 8px 12px;
-  color: var(--text-main);
-}
-
-.venue-carousel-controls:not([hidden]) {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.venue-carousel-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 4px 12px;
-  border: 1px solid var(--border-gold);
-  border-radius: 22px;
-  background: var(--ivory-glass);
-  color: var(--text-main);
-  font: inherit;
-  cursor: pointer;
-}
-
 @media (max-width: 400px) {
   .countdown-box {
     padding: 16px 8px;
