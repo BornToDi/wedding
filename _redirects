@@ -1,0 +1,3 @@
+/invitation /index.html 200
+/invitation/ /index.html 200
+/invitation/assets/* /assets/:splat 200
