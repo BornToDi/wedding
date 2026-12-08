@@ -5,7 +5,7 @@
 
 const WeddingAudio = (function () {
   const playlist = [
-    { title: 'Wedding · Leberch', src: 'assets/audio/leberch-wedding-584474.mp3' },
+    { title: 'Wedding · Leberch', src: 'assets/audio/leberch-wedding-584474.mp3', loop: true },
     { title: 'Until I Found You (Romantic Piano)', src: 'assets/audio/wedding-melody-1.mp3' },
     { title: 'A Thousand Years (Acoustic Strings)', src: 'assets/audio/wedding-melody-2.mp3' },
     { title: 'Canon in D (Orchestral Wedding)', src: 'assets/audio/wedding-melody-3.mp3' }
@@ -37,6 +37,7 @@ const WeddingAudio = (function () {
     currentTrackIndex = index;
 
     const track = playlist[currentTrackIndex];
+    audioEl.loop = Boolean(track.loop);
     audioEl.src = track.src;
     if (titleEl) {
       titleEl.textContent = track.title;
