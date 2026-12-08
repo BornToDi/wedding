@@ -354,10 +354,8 @@ function initWeddingData() {
   const cfg = WeddingAdmin.getConfig();
 
   // Populate Couple Names
-  const coupleNamesEl = document.getElementById('hero-couple-names');
-  if (coupleNamesEl) {
-    coupleNamesEl.textContent = `${cfg.groom.name} & ${cfg.bride.name}`;
-  }
+  setText('cover-groom-name', cfg.groom.name);
+  setText('cover-bride-name', cfg.bride.name);
 
   const envelopeCoupleEl = document.getElementById('envelope-couple-names');
   if (envelopeCoupleEl) {
