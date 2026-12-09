@@ -5,6 +5,10 @@
 
 const WeddingRSVP = (function () {
   const STORAGE_KEY = 'thiepcuoi_rsvp_list';
+  const localPreview = location.protocol === 'file:' ||
+    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const guestbookEndpoint = '/.netlify/functions/guestbook';
+  let sharedWishes = [];
 
   // Default seed wishes so guestbook looks warm and inviting
   const DEFAULT_WISHES = [
@@ -73,6 +77,10 @@ const WeddingRSVP = (function () {
 
   function init() {
     renderWishes();
+    if (!localPreview && document.getElementById('wishes-list')) {
+      refreshWishes();
+      window.addEventListener('focus', refreshWishes);
+    }
 
     const form = document.getElementById('rsvp-form');
     if (form) {
@@ -113,9 +121,7 @@ const WeddingRSVP = (function () {
       createdAt: new Date().toISOString()
     };
 
-    const localPreview = location.protocol === 'file:' ||
-      ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-
+    let publicationFailed = false;
     if (!localPreview) {
       const data = new FormData(form);
       data.set('rsvp-name', name);
@@ -129,6 +135,19 @@ const WeddingRSVP = (function () {
           body: new URLSearchParams(data).toString()
         });
         if (!response.ok) throw new Error(`RSVP returned HTTP ${response.status}`);
+        if (message) {
+          try {
+            const published = await fetch(guestbookEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, message })
+            });
+            if (!published.ok) throw new Error('Could not publish wish');
+            sharedWishes.unshift(await published.json());
+          } catch {
+            publicationFailed = true;
+          }
+        }
       } catch {
         showToast('Your RSVP could not be sent. Please try again.');
         return;
@@ -146,22 +165,35 @@ const WeddingRSVP = (function () {
       window.triggerHeartBurst(window.innerWidth / 2, window.innerHeight * 0.4, 35);
     }
 
-    if (attending === 'yes') {
+    if (publicationFailed) {
+      showToast('Your RSVP was saved, but your wish could not be published.');
+    } else if (attending === 'yes') {
       showToast('💌 Thank you! Your RSVP has been saved. 🎉');
     } else {
       showToast('💐 Thank you for your kind wishes!');
     }
 
     // Reset form inputs except name if from URL
-    if (messageInput) messageInput.value = '';
+    if (messageInput && !publicationFailed) messageInput.value = '';
     renderWishes();
+  }
+
+  async function refreshWishes() {
+    try {
+      const response = await fetch(guestbookEndpoint);
+      if (!response.ok) return;
+      sharedWishes = await response.json();
+      renderWishes();
+    } catch (error) {
+      console.error('Could not load shared wishes', error);
+    }
   }
 
   function renderWishes() {
     const listEl = document.getElementById('wishes-list');
     if (!listEl) return;
 
-    const list = getRSVPList();
+    const list = localPreview ? getRSVPList() : [...sharedWishes, ...DEFAULT_WISHES];
     if (list.length === 0) {
       listEl.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding:15px;">Be the first to leave a wedding wish!</p>';
       return;
@@ -171,7 +203,7 @@ const WeddingRSVP = (function () {
       <div class="wish-item">
         <div class="wish-author">
           <span class="wish-name"><i class="fa-solid fa-heart" style="color:var(--rose-blush); margin-right:6px;"></i>${escapeHTML(item.name)}</span>
-          <span class="wish-badge">${item.side || 'Guest'} • ${item.attending === 'yes' ? 'Attending' : 'Sent wishes'}</span>
+          <span class="wish-badge">${localPreview ? escapeHTML(item.side || 'Guest') : 'Guest'} • Sent wishes</span>
         </div>
         <div class="wish-text">${escapeHTML(item.message)}</div>
       </div>
