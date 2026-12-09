@@ -158,7 +158,7 @@ const WeddingAdmin = (function () {
       bankNumber: '1903678910',
       bankAccountName: 'TEN CO DAU'
     },
-    weddingDate: '2026-12-26T18:00',
+    weddingDate: '2026-12-26T19:30',
     ceremonyGroom: {
       title: 'Wedding Reception',
       venue: 'Zaara Convention Hall',
@@ -189,7 +189,8 @@ const WeddingAdmin = (function () {
         (!reception.venue && !reception.address && !reception.mapUrl) ||
         reception.mapUrl === 'https://maps.google.com/?q=Trong+Dong+Palace+Hoang+Quoc+Viet';
       return Object.assign({}, DEFAULT_CONFIG, parsed, {
-        weddingDate: parsed.weddingDate && parsed.weddingDate !== '2026-11-20T11:00:00'
+        weddingDate: parsed.weddingDate && parsed.weddingDate !== '2026-11-20T11:00:00' &&
+          parsed.weddingDate !== '2026-12-26T18:00'
           ? parsed.weddingDate : DEFAULT_CONFIG.weddingDate,
         ceremonyGroom: useDefaultVenue
           ? { ...DEFAULT_CONFIG.ceremonyGroom, title: reception?.title || DEFAULT_CONFIG.ceremonyGroom.title }
