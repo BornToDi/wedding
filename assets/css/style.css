@@ -3568,7 +3568,7 @@ body {
 }
 
 .rsvp-illustration {
-  width: clamp(92px, 25vw, 125px);
+  width: clamp(110px, 32vw, 150px);
   height: auto;
   margin-bottom: 18px;
 }
