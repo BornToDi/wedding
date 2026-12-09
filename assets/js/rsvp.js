@@ -86,13 +86,11 @@ const WeddingRSVP = (function () {
     const nameInput = document.getElementById('rsvp-name');
     const sideInput = document.querySelector('input[name="rsvp-side"]:checked');
     const attendInput = document.querySelector('input[name="rsvp-attending"]:checked');
-    const countInput = document.getElementById('rsvp-count');
     const messageInput = document.getElementById('rsvp-message');
 
     const name = nameInput ? nameInput.value.trim() : '';
     const side = sideInput ? sideInput.value : 'Groom’s Side';
     const attending = attendInput ? attendInput.value : 'yes';
-    const guestsCount = countInput ? parseInt(countInput.value, 10) : 1;
     const message = messageInput ? messageInput.value.trim() : '';
 
     if (!name) {
@@ -106,7 +104,7 @@ const WeddingRSVP = (function () {
       name,
       side,
       attending,
-      guestsCount: attending === 'yes' ? guestsCount : 0,
+      guestsCount: attending === 'yes' ? 1 : 0,
       message: message || (attending === 'yes' ? 'Wishing you a lifetime of happiness!' : 'I am sorry I cannot attend. Wishing you both a lifetime of happiness!'),
       createdAt: new Date().toISOString()
     };
@@ -117,7 +115,6 @@ const WeddingRSVP = (function () {
     if (!localPreview) {
       const data = new FormData(form);
       data.set('rsvp-name', name);
-      data.set('rsvp-count', String(newEntry.guestsCount));
       data.set('rsvp-message', message);
 
       submitButton.disabled = true;
@@ -170,7 +167,7 @@ const WeddingRSVP = (function () {
       <div class="wish-item">
         <div class="wish-author">
           <span class="wish-name"><i class="fa-solid fa-heart" style="color:var(--rose-blush); margin-right:6px;"></i>${escapeHTML(item.name)}</span>
-          <span class="wish-badge">${item.side || 'Guest'} • ${item.attending === 'yes' ? 'Attending (' + (item.guestsCount || 1) + ' guests)' : 'Sent wishes'}</span>
+          <span class="wish-badge">${item.side || 'Guest'} • ${item.attending === 'yes' ? 'Attending' : 'Sent wishes'}</span>
         </div>
         <div class="wish-text">${escapeHTML(item.message)}</div>
       </div>
