@@ -3437,6 +3437,19 @@ body {
   overflow-wrap: anywhere;
 }
 
+.cover-couple-names > span:not(.cover-name-divider) {
+  max-width: 100%;
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+  font-size: clamp(1.9rem, 7vw, 3.65rem);
+  font-weight: 400;
+  font-variant: normal;
+  line-height: 1.14;
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+  text-shadow: 0 2px 3px rgba(150, 99, 32, 0.17);
+}
+
 .cover-name-divider {
   display: flex;
   align-items: center;
@@ -3450,7 +3463,7 @@ body {
 .cover-name-divider::before,
 .cover-name-divider::after {
   content: '';
-  width: 24px;
+  width: clamp(20px, 6vw, 40px);
   height: 1px;
   background: var(--border-gold);
 }

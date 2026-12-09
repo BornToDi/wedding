@@ -10,7 +10,7 @@ const WeddingRSVP = (function () {
   const DEFAULT_WISHES = [
     {
       id: 1,
-      name: 'Tuấn & Mai',
+      name: 'আরিফ ও সুমাইয়া',
       side: 'Groom’s Side',
       attending: 'yes',
       guestsCount: 2,
@@ -19,7 +19,7 @@ const WeddingRSVP = (function () {
     },
     {
       id: 2,
-      name: 'Thanh Trúc',
+      name: 'নুসরাত জাহান',
       side: 'Bride’s Side',
       attending: 'yes',
       guestsCount: 1,
@@ -28,7 +28,7 @@ const WeddingRSVP = (function () {
     },
     {
       id: 3,
-      name: 'Hùng and Family',
+      name: 'তানভীর ও পরিবার',
       side: 'Groom’s Side',
       attending: 'yes',
       guestsCount: 3,
@@ -40,6 +40,8 @@ const WeddingRSVP = (function () {
   // Match the original demo messages before replacing them with English copies.
   const legacyDemoMessages = ["Chúc hai em trăm năm hạnh phúc, đầu bạc răng long, sớm đón thiên thần nhỏ nhé! 🎉🥂", "Mừng cho cô dâu xinh đẹp nhất quả đất! Chúc hai bạn luôn ngọt ngào như ngày đầu yêu nhau! 💖🌸", "Chúc mừng hạnh phúc hai cháu! Chúc gia đình nhỏ luôn tràn ngập tiếng cười và tài lộc dồi dào! 💐✨"];
 
+  const legacyDemoNames = ['Tuấn & Mai', 'Thanh Trúc', 'Hùng and Family'];
+
   function getRSVPList() {
     try {
       const data = localStorage.getItem(STORAGE_KEY);
@@ -49,7 +51,9 @@ const WeddingRSVP = (function () {
       }
       return JSON.parse(data).map(item => {
         const demo = DEFAULT_WISHES[item.id - 1];
-        if (demo && item.message === legacyDemoMessages[item.id - 1]) return demo;
+        if (demo && (item.message === legacyDemoMessages[item.id - 1] ||
+            (item.name === legacyDemoNames[item.id - 1] &&
+             item.createdAt === demo.createdAt && item.message === demo.message))) return demo;
         const side = item.side === 'Nhà Trai' ? 'Groom’s Side'
           : item.side === 'Nhà Gái' ? 'Bride’s Side' : item.side;
         return { ...item, side };
