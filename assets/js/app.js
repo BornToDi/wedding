@@ -283,7 +283,7 @@ function initCountdown() {
   const targetDateStr = cfg && cfg.weddingDate;
   const targetDate = targetDateStr
     ? WeddingAdmin.getReceptionDate(targetDateStr).getTime()
-    : Date.parse('2026-12-26T18:00:00+06:00');
+    : Date.parse('2026-12-26T19:30:00+06:00');
 
   function update() {
     const now = new Date().getTime();
